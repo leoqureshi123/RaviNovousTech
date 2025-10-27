@@ -1,0 +1,27 @@
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    600px circle at var(--x, -100px) var(--y, -100px),
+    var(--spotlight-color, rgba(0, 229, 255, 0.2)),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
